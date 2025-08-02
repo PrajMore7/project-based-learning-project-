@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>NGOs - Community Resource Locator</title>
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+ <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+ <style>
+  .ngo-card {
+    transition: transform 0.3s;
+    margin-bottom: 20px;
+  }
+  .ngo-card:hover {
+    transform: translateY(-5px);
+  }
+  .map-container {
+    height: 400px;
+    background-color: #f8f9fa;
+    margin-bottom: 20px;
+  }
+  .filter-section {
+    background-color: #f8f9fa;
+    padding: 20px;
+ border-radius: 5px;
+ margin-bottom: 20px;
+ }
+ .cause-badge {
+ margin-right: 5px;
+ margin-bottom: 5px;
+ }
+ </style>
+</head>
+<body>
+ <!-- Navigation -->
+ <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+ <div class="container">
+ <a class="navbar-brand" href="home.html">
+ <i class="fas fa-hands-helping"></i> Community Resource Locator
+ </a>
+ <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+ <span class="navbar-toggler-icon"></span>
+ </button>
+ <div class="collapse navbar-collapse" id="navbarNav">
+ <ul class="navbar-nav ms-auto">
+ <li class="nav-item">
+ <a class="nav-link" href="home.html">Home</a>
+ </li>
+ </ul>
+ </div>
+ </div>
+ </nav>
+
+ <!-- Main Content -->
+ <div class="container py-5">
+ <h1 class="mb-4">NGOs Near You</h1>
+ 
+ <!-- Search and Filter Section -->
+ <div class="filter-section">
+ <div class="row">
+ <div class="col-md-4">
+ <input type="text" class="form-control mb-2" placeholder="Enter your location">
+ </div>
+ <div class="col-md-3">
+ <select class="form-select mb-2">
+ <option>All Causes</option>
+ <option>Education</option>
+ <option>Healthcare</option>
+ <option>Environment</option>
+ <option>Women Empowerment</option>
+ <option>Child Welfare</option>
+ <option>Elderly Care</option>
+ </select>
+ </div>
+ <div class="col-md-3">
+ <select class="form-select mb-2">
+ <option>Distance (Any)</option>
+ <option>Within 5 km</option>
+ <option>Within 10 km</option>
+ <option>Within 20 km</option>
+ </select>
+ </div>
+ <div class="col-md-2">
+ <button class="btn btn-primary w-100">Search</button>
+ </div>
+ </div>
+ </div>
+
+ <!-- Map View -->
+ <div class="map-container">
+ <!-- Map will be integrated here -->
+ <div class="h-100 d-flex align-items-center justify-content-center">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d30278.802775841876!2d73.82958076546485!3d18.445102754160857!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sngos%20near%20me!5e0!3m2!1sen!2sin!4v1743058824453!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+ <p class="text-muted"></p>
+ </div>
+ </div>
+
+ <!-- List View -->
+ <div class="row">
+ <div class="col-md-4">
+ <div class="card ngo-card">
+  <div class="card-body">
+  <h5 class="card-title">Akanksha Organization</h5>
+  <p class="card-text">
+ <i class="fas fa-map-marker-alt text-danger"></i> Bhalekar Chawl, Erandwane, Pune, Maharashtra 411004<br>
+ <i class="fas fa-phone text-primary"></i> 66051380<br>
+  </p>
+  </div>
+ </div>
+ </div>
+
+ <div class="col-md-4">
+ <div class="card ngo-card">
+  <div class="card-body">
+  <h5 class="card-title">Bharatiya Samaj Seva Kendra</h5>
+  <p class="card-text">
+ <i class="fas fa-map-marker-alt text-danger"></i> Plot No. 373, Bertha Varada, 6th Lane, North Main Road, Koregaon Park, Pune, Maharashtra 411001<br>
+ <i class="fas fa-phone text-primary"></i> 26159314<br>
+  </p>
+  </div>
+ </div>
+ </div>
+
+ <div class="col-md-4">
+ <div class="card ngo-card">
+  <div class="card-body">
+  <h5 class="card-title">Chetana Mahila Vikas Kendra</h5>
+  <p class="card-text">
+ <i class="fas fa-map-marker-alt text-danger"></i> 9 NPS Line, Behind Wonder Car Garage, Pulgate, Pune, Maharashtra 411001<br>
+ <i class="fas fa-phone text-primary"></i> 26354946<br>
+  </p>
+  </div>
+ </div>
+ </div>
+
+ <div class="col-md-4">
+ <div class="card ngo-card">
+  <div class="card-body">
+  <h5 class="card-title">Children’s Future India</h5>
+  <p class="card-text">
+ <i class="fas fa-map-marker-alt text-danger"></i> Prashant Nagar, Lokamanya Nagar, Navi Peth, Sadashiv Peth, Pune, Maharashtra 411030<br>
+ <i class="fas fa-phone text-primary"></i> 24530063<br>
+  </p>
+  </div>
+ </div>
+ </div>
+
+ <div class="col-md-4">
+ <div class="card ngo-card">
+  <div class="card-body">
+  <h5 class="card-title">Global Vision NGO</h5>
+  <p class="card-text">
+ <i class="fas fa-map-marker-alt text-danger"></i> Office No. 513/515, 5th Floor, Sterling Center, Opp. Hotel Arora Tower, MG Road, Camp, Pune, Maharashtra 411001<br>
+ <i class="fas fa-phone text-primary"></i> 41204729<br>
+  </p>
+  </div>
+ </div>
+ </div>
+
+ <div class="col-md-4">
+ <div class="card ngo-card">
+  <div class="card-body">
+  <h5 class="card-title">Helpage India ( NGO)</h5>
+  <p class="card-text">
+ <i class="fas fa-map-marker-alt text-danger"></i> S. No. 9/67, Phule Nagar, Behind Alandi Road R.T.O. Ground, Near Bodhichitta Vihar, Pune, Maharashtra 411006<br>
+ <i class="fas fa-phone text-primary"></i> 20265513<br>
+  </p>
+  </div>
+ </div>
+ </div>
+
+ <div class="col-md-4">
+ <div class="card ngo-card">
+  <div class="card-body">
+  <h5 class="card-title">Jai Bhoomiputra Gramin Vikas Pratishthan</h5>
+  <p class="card-text">
+ <i class="fas fa-map-marker-alt text-danger"></i> At/post- Anthurne, Sable Vasti no. 1, Taluka Indapur, Pune- 413114<br>
+ <i class="fas fa-envelope text-success"></i> jaibhoomiputratrust@gmail.com<br>
+ <i class="fas fa-phone text-primary"></i> 9823135235<br>
+  </p>
+  </div>
+ </div>
+ </div>
+
+ <div class="col-md-4">
+ <div class="card ngo-card">
+  <div class="card-body">
+  <h5 class="card-title">Seva Sahayog Foundation</h5>
+  <p class="card-text">
+ <i class="fas fa-map-marker-alt text-danger"></i> 18 Vrundavan Society, Pathik Bungalow, Near Shri Shri Ravi Shankar Vidya Mandir, Navi Peth, Mhatre Bridge, Pune, Maharashtra 411030<br>
+ <i class="fas fa-phone text-primary"></i> 24537655<br>
+  </p>
+  </div>
+ </div>
+ </div>
+
+ <div class="col-md-4">
+ <div class="card ngo-card">
+  <div class="card-body">
+  <h5 class="card-title">The Akanksha Foundation</h5>
+  <p class="card-text">
+ <i class="fas fa-map-marker-alt text-danger"></i> New Thermax Building Next to Sai Chambers Old Bombay Pune Highway Road, Wakdewadi, Pune, Maharashtra 411003<br>
+ <i class="fas fa-phone text-primary"></i> 66051380<br>
+  </p>
+  </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- Get Involved Section 
+ <div class="card mt-4">
+ <div class="card-body">
+ <h5 class="card-title">Get Involved</h5>
+ <div class="row">
+ <div class="col-md-3">
+ <h6><i class="fas fa-hands-helping text-success"></i> Volunteer</h6>
+ <p>Join our community of volunteers</p>
+ </div>
+ <div class="col-md-3">
+ <h6><i class="fas fa-gift text-primary"></i> Donate</h6>
+ <p>Support our causes financially</p>
+ </div>
+ <div class="col-md-3">
+ <h6><i class="fas fa-bullhorn text-warning"></i> Spread Awareness</h6>
+ <p>Help us reach more people</p>
+ </div>
+ <div class="col-md-3">
+ <h6><i class="fas fa-handshake text-info"></i> Partner With Us</h6>
+ <p>Collaborate for a bigger impact</p>
+ </div>
+ </div>
+ </div>
+ </div>-->
+
+ <!-- Pagination -->
+ <nav class="mt-4">
+ <ul class="pagination justify-content-center">
+ <li class="page-item disabled">
+ <a class="page-link" href="#" tabindex="-1">Previous</a>
+ </li>
+ <li class="page-item active"><a class="page-link" href="#">1</a></li>
+ <li class="page-item"><a class="page-link" href="#">2</a></li>
+ <li class="page-item"><a class="page-link" href="#">3</a></li>
+ <li class="page-item">
+ <a class="page-link" href="#">Next</a>
+ </li>
+ </ul>
+ </nav>
+ </div>
+
+ <!-- Footer -->
+ <footer class="bg-dark text-light py-4">
+ <div class="container">
+ <div class="row">
+ <div class="col-md-6">
+ <h5>Community Resource Locator</h5>
+ <p>Helping you find essential services in your community.</p>
+ </div>
+ <div class="col-md-6 text-md-end">
+ <h5>Donate for a Cause</h5>
+ <p>Support our community initiatives<br>
+ <a href="#" class="btn btn-outline-light mt-2">Make a Donation</a></p>
+ </div>
+ </div>
+ </div>
+ </footer>
+
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

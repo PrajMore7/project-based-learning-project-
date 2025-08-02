@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Shelters - Community Resource Locator</title>
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+ <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+ <style>
+  .shelter-card {
+    transition: transform 0.3s;
+    margin-bottom: 20px;
+  }
+  .shelter-card:hover {
+    transform: translateY(-5px);
+  }
+  .map-container {
+    height: 400px;
+    background-color: #f8f9fa;
+    margin-bottom: 20px;
+  }
+  .filter-section {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+  }
+  .availability-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+  }
+  .no-results {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    font-size: 1.2rem;
+    color: #6c757d;
+  }
+ </style>
+</head>
+<body>
+ <!-- Navigation -->
+ <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+   <a class="navbar-brand" href="home.html">
+    <i class="fas fa-hands-helping"></i> Community Resource Locator
+   </a>
+   <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+    <span class="navbar-toggler-icon"></span>
+   </button>
+   <div class="collapse navbar-collapse" id="navbarNav">
+    <ul class="navbar-nav ms-auto">
+     <li class="nav-item">
+      <a class="nav-link" href="home.html">Home</a>
+     </li>
+    </ul>
+   </div>
+  </div>
+ </nav>
+
+ <!-- Main Content -->
+ <div class="container py-5">
+  <h1 class="mb-4">Shelters Near You</h1>
+  
+  <!-- Search and Filter Section -->
+  <div class="filter-section">
+   <div class="row">
+    <div class="col-md-6">
+     <input type="text" id="searchInput" class="form-control mb-2" placeholder="Search by shelter name or address">
+    </div>
+    <div class="col-md-3">
+     <select id="shelterTypeFilter" class="form-select mb-2">
+      <option value="all">All Shelters</option>
+      <option value="emergency">Emergency Shelters</option>
+      <option value="women">Women's Shelters</option>
+      <option value="family">Family Shelters</option>
+      <option value="youth">Youth Shelters</option>
+     </select>
+    </div>
+    <div class="col-md-3">
+     <button id="searchBtn" class="btn btn-primary w-100">Search</button>
+    </div>
+   </div>
+  </div>
+
+  <!-- No results message -->
+  <div id="noResults" class="no-results">
+    No shelters match your search criteria.
+  </div>
+
+  <!-- Map View -->
+  <div class="map-container">
+    <!-- Map will be integrated here -->
+    <div class="h-100 d-flex align-items-center justify-content-center">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d121115.32160271175!2d73.76777694764311!3d18.444946024863693!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sshelters%20near%20me%20!5e0!3m2!1sen!2sin!4v1743085376482!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+     <p class="text-muted"></p>
+    </div>
+  </div>
+
+  <!-- List View -->
+  <div class="row" id="sheltersContainer">
+   <!-- Existing Shelters -->
+   <div class="col-md-4 shelter-item" data-name="Safe Haven Emergency Shelter" data-address="123 Safety Street" data-type="emergency">
+    <div class="card shelter-card">
+     <div class="card-body">
+      <span class="badge bg-success availability-badge">Space Available</span>
+      <h5 class="card-title">Safe Haven Emergency Shelter</h5>
+      <p class="card-text">
+       <i class="fas fa-map-marker-alt text-danger"></i> 123 Safety Street<br>
+       <i class="fas fa-phone text-primary"></i> (555) 123-4567<br>
+       <i class="fas fa-users text-info"></i> Capacity: 50 people<br>
+       <i class="fas fa-clock text-success"></i> Open 24/7
+      </p>
+      <div class="mb-3">
+       <span class="badge bg-info me-1">Meals Provided</span>
+       <span class="badge bg-info me-1">Shower Facilities</span>
+       <span class="badge bg-info">Counseling</span>
+      </div>
+      <div class="d-flex justify-content-between">
+       <button class="btn btn-sm btn-outline-primary">Get Directions</button>
+      </div>
+     </div>
+    </div>
+   </div>
+   
+   <div class="col-md-4 shelter-item" data-name="Women's Support Center" data-address="456 Hope Avenue" data-type="women">
+    <div class="card shelter-card">
+     <div class="card-body">
+      <span class="badge bg-warning availability-badge">Limited Space</span>
+      <h5 class="card-title">Women's Support Center</h5>
+      <p class="card-text">
+       <i class="fas fa-map-marker-alt text-danger"></i> 456 Hope Avenue<br>
+       <i class="fas fa-phone text-primary"></i> (555) 234-5678<br>
+       <i class="fas fa-users text-info"></i> Capacity: 30 people<br>
+       <i class="fas fa-clock text-success"></i> Open 24/7
+      </p>
+      <div class="mb-3">
+       <span class="badge bg-info me-1">Women Only</span>
+       <span class="badge bg-info me-1">Child Care</span>
+       <span class="badge bg-info">Support Services</span>
+      </div>
+      <div class="d-flex justify-content-between">
+       <button class="btn btn-sm btn-outline-primary">Get Directions</button>
+      </div>
+     </div>
+    </div>
+   </div>
+   
+   <div class="col-md-4 shelter-item" data-name="Family First Shelter" data-address="789 Family Lane" data-type="family">
+    <div class="card shelter-card">
+     <div class="card-body">
+      <span class="badge bg-success availability-badge">Space Available</span>
+      <h5 class="card-title">Family First Shelter</h5>
+      <p class="card-text">
+       <i class="fas fa-map-marker-alt text-danger"></i> 789 Family Lane<br>
+       <i class="fas fa-phone text-primary"></i> (555) 345-6789<br>
+       <i class="fas fa-users text-info"></i> Capacity: 40 people<br>
+       <i class="fas fa-clock text-success"></i> Open 24/7
+      </p>
+      <div class="mb-3">
+       <span class="badge bg-info me-1">Family Units</span>
+       <span class="badge bg-info me-1">Education Support</span>
+       <span class="badge bg-info">Job Training</span>
+      </div>
+      <div class="d-flex justify-content-between">
+       <button class="btn btn-sm btn-outline-primary">Get Directions</button>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   <!-- New Shelters -->
+   <div class="col-md-4 shelter-item" data-name="Shikshangram Shelter for Homeless Children" data-address="143 Shikshangram Devale Ashram Road, Near Malavali Railway Station, Pune, Maharashtra 410405, India" data-type="youth">
+    <div class="card shelter-card">
+     <div class="card-body">
+      <h5 class="card-title">Shikshangram Shelter for Homeless Children</h5>
+      <p class="card-text">
+       <i class="fas fa-map-marker-alt text-danger"></i> 143 Shikshangram Devale Ashram Road, Near Malavali Railway Station, Pune, Maharashtra 410405, India<br>
+       <i class="fas fa-phone text-primary"></i> +91 96894 53329<br>
+       <a href="https://shikshangram.com" class="text-primary">Website</a><br>
+       A home full of love – a place where children can heal their hurts and hearts and begin again a life full of hope.
+      </p>
+      <div class="d-flex justify-content-between">
+       <button class="btn btn-sm btn-outline-primary">Get Directions</button>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   <div class="col-md-4 shelter-item" data-name="Asha-Kiran Shelters Foundation" data-address="16/A Kalaprabha Bungalow Ragvilas Society, Lane C1, North Main Rd., Koregaon Park, Pune 411001, India" data-type="family">
+    <div class="card shelter-card">
+     <div class="card-body">
+      <h5 class="card-title">Asha-Kiran Shelters Foundation</h5>
+      <p class="card-text">
+       <i class="fas fa-map-marker-alt text-danger"></i> 16/A Kalaprabha Bungalow Ragvilas Society, Lane C1, North Main Rd., Koregaon Park, Pune 411001, India<br>
+       <i class="fas fa-phone text-primary"></i> +91 20 2605 4100<br>
+       <a href="http://asha-kiran.org.in/" class="text-primary">Website</a><br>
+       Asha-Kiran Shelters Foundation is a non-governmental, not-for-profit organization committed to the welfare of homeless individuals.
+      </p>
+      <div class="d-flex justify-content-between">
+       <button class="btn btn-sm btn-outline-primary">Get Directions</button>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   <div class="col-md-4 shelter-item" data-name="Maher Ashram" data-address="Sr. No. 1, Plot No. 102, Vadgaon Sheri, Near Sant Hospital, Behind Lonkar Marathi School, Pune, Maharashtra 411014, India" data-type="women">
+    <div class="card shelter-card">
+     <div class="card-body">
+      <h5 class="card-title">Maher Ashram</h5>
+      <p class="card-text">
+       <i class="fas fa-map-marker-alt text-danger"></i> Sr. No. 1, Plot No. 102, Vadgaon Sheri, Near Sant Hospital, Behind Lonkar Marathi School, Pune, Maharashtra 411014, India<br>
+       <i class="fas fa-phone text-primary"></i> +91 90110 86134<br>
+       <a href="https://maherashram.org/" class="text-primary">Website</a><br>
+       Identify and understand the root causes of violence and despair experienced by women and children, offering healing and support.
+      </p>
+      <div class="d-flex justify-content-between">
+       <button class="btn btn-sm btn-outline-primary">Get Directions</button>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   <div class="col-md-4 shelter-item" data-name="Tathapi Trust - Women And Health Resource Development" data-address="Flat No. 1, 73, Sangam Society, Bibwewadi, Off Pune Satara Road, Pune - 411037." data-type="women">
+    <div class="card shelter-card">
+     <div class="card-body">
+      <h5 class="card-title">Tathapi Trust - Women And Health Resource Development</h5>
+      <p class="card-text">
+       <i class="fas fa-map-marker-alt text-danger"></i> Flat No. 1, 73, Sangam Society, Bibwewadi, Off Pune Satara Road, Pune - 411037.<br>
+       <i class="fas fa-phone text-primary"></i> +91 823 702 4849<br>
+       <a href="http://www.tathapi.org/" class="text-primary">Website</a><br>
+       We partner to design and implement health programmes to ensure an increase in women's access to health services.
+      </p>
+      <div class="d-flex justify-content-between">
+       <button class="btn btn-sm btn-outline-primary">Get Directions</button>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   <div class="col-md-4 shelter-item" data-name="Snehadhar Sankul" data-address="Snehalaya, F-239, MIDC, Near Shree Tiles Chowk, Ahmednagar, Maharashtra 414111, India" data-type="youth">
+    <div class="card shelter-card">
+     <div class="card-body">
+      <h5 class="card-title">Snehadhar Sankul</h5>
+      <p class="card-text">
+       <i class="fas fa-map-marker-alt text-danger"></i> Snehalaya, F-239, MIDC, Near Shree Tiles Chowk, Ahmednagar, Maharashtra 414111, India<br>
+       <i class="fas fa-phone text-primary"></i> +91 90110 33011<br>
+       <a href="http://www.snehalaya.org" class="text-primary">Website</a><br>
+       We have come a long way since 1989, when we started educational programmes for a handful of children in need.
+      </p>
+      <div class="d-flex justify-content-between">
+       <button class="btn btn-sm btn-outline-primary">Get Directions</button>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   <div class="col-md-4 shelter-item" data-name="Chaitanya Mahila Mandal" data-address="10, Mahalaxmi Society, Bhosari, Bhosari, APTE Colony, Bhosari, Pune, Maharashtra 411039, India" data-type="women">
+    <div class="card shelter-card">
+     <div class="card-body">
+      <h5 class="card-title">Chaitanya Mahila Mandal</h5>
+      <p class="card-text">
+       <i class="fas fa-map-marker-alt text-danger"></i> 10, Mahalaxmi Society, Bhosari, Bhosari, APTE Colony, Bhosari, Pune, Maharashtra 411039, India<br>
+       <i class="fas fa-phone text-primary"></i> +91 94220 04152<br>
+       <a href="http://www.cmmpune.org/" class="text-primary">Website</a><br>
+       Founded with the aim of collective activity for the empowerment and support of women and children.
+      </p>
+      <div class="d-flex justify-content-between">
+       <button class="btn btn-sm btn-outline-primary">Get Directions</button>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   <div class="col-md-4 shelter-item" data-name="SAVALI – A Shelter for Care" data-address="Plot No 13, S no 78, Left Bhusari colony, Paud Road, Kothrud, Near PMT Depot, Pune, Maharashtra 411038, India" data-type="youth">
+    <div class="card shelter-card">
+     <div class="card-body">
+      <h5 class="card-title">SAVALI – A Shelter for Care</h5>
+      <p class="card-text">
+       <i class="fas fa-map-marker-alt text-danger"></i> Plot No 13, S no 78, Left Bhusari colony, Paud Road, Kothrud, Near PMT Depot, Pune, Maharashtra 411038, India<br>
+       <i class="fas fa-phone text-primary"></i> +91 20 2528 2379<br>
+       <a href="http://www.savalimrcp.org/" class="text-primary">Website</a><br>
+       A registered charitable trust working for the Mentally Retarded and Cerebral Palsy children.
+      </p>
+      <div class="d-flex justify-content-between">
+       <button class="btn btn-sm btn-outline-primary">Get Directions</button>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   <div class="col-md-4 shelter-item" data-name="Dhanyawad Bungalow Girl's Hostel" data-address="S. No. 36/19/4 Vanrai Colony, Dhankawadi Pune, Maharashtra" data-type="women">
+    <div class="card shelter-card">
+     <div class="card-body">
+      <h5 class="card-title">Dhanyawad Bungalow Girl's Hostel</h5>
+      <p class="card-text">
+       <i class="fas fa-map-marker-alt text-danger"></i> S. No. 36/19/4 Vanrai Colony, Dhankawadi Pune, Maharashtra<br>
+       <i class="fas fa-phone text-primary"></i> +91 99236 25050<br>
+       <a href="https://www.facebook.com/pg/Dhanyawad-Bungalow-..." class="text-primary">Website</a><br>
+       A nice and secure Girl's Hostel facility in Dhankawadi.
+      </p>
+      <div class="d-flex justify-content-between">
+       <button class="btn btn-sm btn-outline-primary">Get Directions</button>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   <div class="col-md-4 shelter-item" data-name="Shivganga Vrudhaashram" data-address="Balaji Shelters, S.N. 51/2, St Shiromani N Maharaja Path, SRPF, Wanowrie, Pune, Maharashtra 411040, India" data-type="emergency">
+    <div class="card shelter-card">
+     <div class="card-body">
+      <h5 class="card-title">Shivganga Vrudhaashram</h5>
+      <p class="card-text">
+       <i class="fas fa-map-marker-alt text-danger"></i> Balaji Shelters, S.N. 51/2, St Shiromani N Maharaja Path, SRPF, Wanowrie, Pune, Maharashtra 411040, India<br>
+       <i class="fas fa-phone text-primary"></i> +91 20 2686 7455<br>
+       <a href="http://shivgangaoldagehome.com/" class="text-primary">Website</a><br>
+       Established in 2001 to provide a loving home for the elderly and support their well-being.
+      </p>
+      <div class="d-flex justify-content-between">
+       <button class="btn btn-sm btn-outline-primary">Get Directions</button>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   <div class="col-md-4 shelter-item" data-name="Rainbow Foundation India" data-address="Flat no. 9, Navshantiban 1134/2, Opp. Sandeep Lodge, Squadron Leader Sureshchandra Bhagwat Rd, Model Colony, Shivajinagar, Pune, Maharashtra 411016, India" data-type="youth">
+    <div class="card shelter-card">
+     <div class="card-body">
+      <h5 class="card-title">Rainbow Foundation India</h5>
+      <p class="card-text">
+       <i class="fas fa-map-marker-alt text-danger"></i> Flat no. 9, Navshantiban 1134/2, Opp. Sandeep Lodge, Squadron Leader Sureshchandra Bhagwat Rd, Model Colony, Shivajinagar, Pune, Maharashtra 411016, India<br>
+      </p>
+      <div class="d-flex justify-content-between">
+       <button class="btn btn-sm btn-outline-primary">Get Directions</button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <!-- Pagination -->
+  <nav class="mt-4">
+    <ul class="pagination justify-content-center">
+     <li class="page-item disabled">
+      <a class="page-link" href="#" tabindex="-1">Previous</a>
+     </li>
+     <li class="page-item active"><a class="page-link" href="#">1</a></li>
+     <li class="page-item"><a class="page-link" href="#">2</a></li>
+     <li class="page-item"><a class="page-link" href="#">3</a></li>
+     <li class="page-item">
+      <a class="page-link" href="#">Next</a>
+     </li>
+    </ul>
+  </nav>
+ </div>
+
+ <!-- Footer -->
+ <footer class="bg-dark text-light py-4">
+  <div class="container">
+   <div class="row">
+    <div class="col-md-6">
+     <h5>Community Resource Locator</h5>
+     <p>Helping you find essential services in your community.</p>
+    </div>
+    <div class="col-md-6 text-md-end">
+     <h5>Donate for a Cause</h5>
+     <p>Support our community initiatives<br>
+     <a href="#" class="btn btn-outline-light mt-2">Make a Donation</a></p>
+    </div>
+   </div>
+  </div>
+ </footer>
+
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+ <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('searchInput');
+    const shelterTypeFilter = document.getElementById('shelterTypeFilter');
+    const searchBtn = document.getElementById('searchBtn');
+    const sheltersContainer = document.getElementById('sheltersContainer');
+    const noResults = document.getElementById('noResults');
+    const shelterItems = Array.from(document.querySelectorAll('.shelter-item'));
+    
+    // Function to perform search
+    function performSearch() {
+      const searchTerm = searchInput.value.toLowerCase();
+      const shelterType = shelterTypeFilter.value;
+      
+      let hasResults = false;
+      
+      shelterItems.forEach(item => {
+        const name = item.getAttribute('data-name').toLowerCase();
+        const address = item.getAttribute('data-address').toLowerCase();
+        const type = item.getAttribute('data-type');
+        
+        const nameMatch = name.includes(searchTerm);
+        const addressMatch = address.includes(searchTerm);
+        const typeMatch = shelterType === 'all' || type === shelterType;
+        
+        if ((nameMatch || addressMatch) && typeMatch) {
+          item.style.display = 'block';
+          hasResults = true;
+        } else {
+          item.style.display = 'none';
+        }
+      });
+      
+      noResults.style.display = hasResults ? 'none' : 'block';
+    }
+    
+    // Event listeners
+    searchBtn.addEventListener('click', performSearch);
+    searchInput.addEventListener('keyup', function(e) {
+      if (e.key === 'Enter') {
+        performSearch();
+      }
+    });
+    
+    // Initialize by showing all shelters
+    performSearch();
+  });
+ </script>
+</body>
+</html>

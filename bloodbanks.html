@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blood Banks - Community Resource Locator</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    .navbar-brand {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    .card {
+      transition: transform 0.2s;
+      margin-bottom: 20px;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .search-container {
+      margin: 20px 0;
+      padding: 20px;
+      background-color: #f8f9fa;
+      border-radius: 10px;
+    }
+    #map {
+      height: 400px; /* Set the height of the map */
+      width: 100%; /* Make the map responsive */
+      margin-bottom: 30px;
+    }
+    .no-results {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      font-size: 1.2rem;
+      color: #6c757d;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="home.html">
+        <i class="fas fa-hands-helping"></i> Community Resource Locator
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="home.html">Home</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container my-5">
+    <h1 class="text-center mb-4">Blood Banks in Pune</h1>
+
+    <!-- Google Maps Embed Iframe -->
+    <div id="map">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d121115.22129154795!2d73.76777810068634!3d18.445088303574252!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sblood%20banks%20near%20me!5e0!3m2!1sen!2sin!4v1743083227291!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+
+    <!-- Search Section -->
+    <div class="search-container">
+      <input type="text" id="searchInput" class="form-control mb-3" placeholder="Search blood banks by name or address...">
+      <div id="noResults" class="no-results">No blood banks found matching your search.</div>
+      <div id="bloodBankCards" class="row">
+        <!-- Blood bank cards -->
+        <div class="col-md-4 blood-bank-card" data-name="Jankalyan Raktakendra Pune" data-address="1003,Shukrawar Peth,Swargate - Saras Baugh Road, Near.Natraj Hotel, Pune - 411 002">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Jankalyan Raktakendra Pune</h5>
+              <p class="card-text">Address: 1003,Shukrawar Peth,Swargate - Saras Baugh Road, Near.Natraj Hotel, Pune - 411 002</p>
+              <p class="card-text">Phone: 020-24449527/ 24444502/ 24497571</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4 blood-bank-card" data-name="Inlaks Budharai Hospital Blood Centre" data-address="7-9, Koregaon Park, Pune - 411 001">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Inlaks Budharai Hospital Blood Centre</h5>
+              <p class="card-text">Address: 7-9, Koregaon Park, Pune - 411 001.</p>
+              <p class="card-text">Phone: 020-66099727</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4 blood-bank-card" data-name="Indian Serological Institute Blood Centre" data-address="21, Anand Baug, Navi Peth, Near Vaikunth, Pune - 411030">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Indian Serological Institute Blood Centre</h5>
+              <p class="card-text">Address: 21, Anand Baug, Navi Peth, Near Vaikunth, Pune - 411030.</p>
+              <p class="card-text">Phone: 020-24535244/24538453/24535245</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4 blood-bank-card" data-name="Acharya Anandrushiji Blood Centre" data-address="191-192, New Sadashiv Peth,S.M.Joshi Foundation,Near Patrakar Bhavan, Pune">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Acharya Anandrushiji Blood Centre</h5>
+              <p class="card-text">Address: 191-192, New Sadashiv Peth,S.M.Joshi Foundation,Near Patrakar Bhavan, Pune</p>
+              <p class="card-text">Phone: 020-24537627, 020-24531600</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4 blood-bank-card" data-name="Indian Red Cross Society Blood Bank" data-address="Dr. N.T.Bandorawalla Bhvan,593/2,Rasta Peth,Pune">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Indian Red Cross Society Blood Bank</h5>
+              <p class="card-text">Address: Dr. N.T.Bandorawalla Bhvan,593/2,Rasta Peth,Pune</p>
+              <p class="card-text">Phone: 620950</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4 blood-bank-card" data-name="Najeevan Blood Bank" data-address="1481(New),Shukrawar Peth,Shri Vidya Bhavan,Shanipar-Mandai Rd,Pune">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Najeevan Blood Bank</h5>
+              <p class="card-text">Address: 1481(New),Shukrawar Peth,Shri Vidya Bhavan,Shanipar-Mandai Rd,Pune</p>
+              <p class="card-text">Phone: N/A</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4 blood-bank-card" data-name="Akshay Blood Centre" data-address="Survey No.10/1/3, Unnati Nagar,Bantar High School, Hadapsar Pune-28">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Akshay Blood Centre</h5>
+              <p class="card-text">Address: Survey No.10/1/3, Unnati Nagar,Bantar High School, Hadapsar Pune-28</p>
+              <p class="card-text">Phone: 020-26993247/ 48</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4 blood-bank-card" data-name="Garware Blood Bank" data-address="Talegaon General Hospital & Convent House, Talegaon Dhabhade Dist- Pune-410507">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Garware Blood Bank</h5>
+              <p class="card-text">Address: Talegaon General Hospital & Convent House, Talegaon Dhabhade Dist- Pune-410507</p>
+              <p class="card-text">Phone: 02114-226431</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4 blood-bank-card" data-name="Lokmanya Medical Foundation Blood Bank" data-address="314/1/2, Ground Floor, Chinchwad Pune-411033">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Lokmanya Medical Foundation Blood Bank</h5>
+              <p class="card-text">Address: 314/1/2, Ground Floor, Chinchwad Pune-411033</p>
+              <p class="card-text">Phone: 020-2745922/6496/97/98 Ext-133</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4 blood-bank-card" data-name="Pune Chest Hospital Blood Centre" data-address="Survey No.29,33,55, Milkat No.5/9/105/1, Room No.33, Ground Floor, Sangvi, Pune">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Pune Chest Hospital Blood Centre</h5>
+              <p class="card-text">Address: Survey No.29,33,55, Milkat No.5/9/105/1, Room No.33, Ground Floor, Sangvi, Pune</p>
+              <p class="card-text">Phone: 020- 27282326 , 020- 27285432</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <nav class="mt-4">
+      <ul class="pagination justify-content-center">
+        <li class="page-item disabled">
+          <a class="page-link" href="#" tabindex="-1">Previous</a>
+        </li>
+        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+        <li class="page-item"><a class="page-link" href="#">2</a></li>
+        <li class="page-item"><a class="page-link" href="#">3</a></li>
+        <li class="page-item">
+          <a class="page-link" href="#">Next</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-light py-4">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <h5>Community Resource Locator</h5>
+          <p>Helping you find essential services in your community.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <h5>Donate for a Cause</h5>
+          <p>Support our community initiatives<br>
+          <a href="#" class="btn btn-outline-light mt-2">Make a Donation</a></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const searchInput = document.getElementById('searchInput');
+      const bloodBankCards = document.querySelectorAll('.blood-bank-card');
+      const noResults = document.getElementById('noResults');
+      
+      searchInput.addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+        let hasResults = false;
+        
+        bloodBankCards.forEach(card => {
+          const name = card.getAttribute('data-name').toLowerCase();
+          const address = card.getAttribute('data-address').toLowerCase();
+          
+          if (name.includes(searchTerm) || address.includes(searchTerm)) {
+            card.style.display = 'block';
+            hasResults = true;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+        
+        noResults.style.display = hasResults ? 'none' : 'block';
+      });
+    });
+  </script>
+</body>
+</html>

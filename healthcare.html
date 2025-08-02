@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Healthcare Facilities - Community Resource Locator</title>
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+ <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+ <style>
+  .facility-card {
+    transition: transform 0.3s;
+    margin-bottom: 20px;
+  }
+  .facility-card:hover {
+    transform: translateY(-5px);
+  }
+  .map-container {
+    height: 400px;
+    background-color: #f8f9fa;
+    margin-bottom: 20px;
+  }
+  .filter-section {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+  }
+  .no-results {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    font-size: 1.2rem;
+    color: #6c757d;
+  }
+ </style>
+</head>
+<body>
+ <!-- Navigation -->
+ <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+  <a class="navbar-brand" href="home.html">
+   <i class="fas fa-hands-helping"></i> Community Resource Locator
+  </a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+   <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="navbarNav">
+   <ul class="navbar-nav ms-auto">
+    <li class="nav-item">
+    <a class="nav-link" href="home.html">Home</a>
+    </li>
+   </ul>
+  </div>
+  </div>
+ </nav>
+
+ <!-- Main Content -->
+ <div class="container py-5">
+  <h1 class="mb-4">Healthcare Facilities Near You</h1>
+  
+  <!-- Search and Filter Section -->
+  <div class="filter-section">
+  <div class="row">
+   <div class="col-md-6">
+    <input type="text" id="searchInput" class="form-control mb-2" placeholder="Search by facility name or location">
+   </div>
+   <div class="col-md-3">
+    <select id="facilityTypeFilter" class="form-select mb-2">
+    <option value="all">All Facilities</option>
+    <option value="hospital">Hospitals</option>
+    <option value="clinic">Clinics</option>
+    <option value="specialty">Specialty Centers</option>
+    </select>
+   </div>
+   <div class="col-md-3">
+    <button id="searchBtn" class="btn btn-primary w-100">Search</button>
+   </div>
+  </div>
+  </div>
+
+  <!-- No results message -->
+  <div id="noResults" class="no-results">
+    No healthcare facilities match your search criteria.
+  </div>
+
+  <!-- Map View -->
+  <div class="map-container">
+  <!-- Map will be integrated here -->
+  <div class="h-100 d-flex align-items-center justify-content-center">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d121322.56761423653!2d73.78014961725647!3d18.472894859166825!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1shospitals%20in%20pune!5e0!3m2!1sen!2sin!4v1743153962507!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+   <p class="text-muted"></p>
+  </div>
+  </div>
+
+  <!-- List View -->
+  <div class="row" id="facilitiesContainer">
+    <div class="col-md-4 facility-item" data-name="Pune District Hospital" data-location="Pune" data-type="hospital">
+      <div class="card facility-card">
+        <div class="card-body">
+          <h5 class="card-title">Pune District Hospital</h5>
+          <p class="card-text">
+            <i class="fas fa-map-marker-alt text-danger"></i> General Medicine, Surgery, Pediatrics, Obstetrics, Emergency Services<br>
+            <i class="fas fa-map-marker-alt text-danger"></i> Pune<br>
+            <i class="fas fa-phone text-primary"></i> +91 20 2612 1446<br>
+          </p>
+          <button class="btn btn-sm btn-outline-primary">Get Directions</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 facility-item" data-name="Sassoon General Hospital" data-location="Pune" data-type="hospital">
+      <div class="card facility-card">
+        <div class="card-body">
+          <h5 class="card-title">Sassoon General Hospital</h5>
+          <p class="card-text">
+            <i class="fas fa-map-marker-alt text-danger"></i> Cardiology, Neurology, Orthopedics, General Surgery, Urology, Radiology<br>
+            <i class="fas fa-map-marker-alt text-danger"></i> Pune<br>
+            <i class="fas fa-phone text-primary"></i> +91 20 2612 3300<br>
+          </p>
+          <button class="btn btn-sm btn-outline-primary">Get Directions</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 facility-item" data-name="Ruby Hall Clinic (Govt. Partnership)" data-location="Pune" data-type="specialty">
+      <div class="card facility-card">
+        <div class="card-body">
+          <h5 class="card-title">Ruby Hall Clinic (Govt. Partnership)</h5>
+          <p class="card-text">
+            <i class="fas fa-map-marker-alt text-danger"></i> Oncology, Cardiology, Nephrology, Plastic Surgery, Obstetrics & Gynecology<br>
+            <i class="fas fa-map-marker-alt text-danger"></i> Pune<br>
+            <i class="fas fa-phone text-primary"></i> +91 20 6645 5000<br>
+          </p>
+          <button class="btn btn-sm btn-outline-primary">Get Directions</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 facility-item" data-name="D.Y. Patil Medical College Hospital" data-location="Pimpri-Chinchwad, Pune" data-type="hospital">
+      <div class="card facility-card">
+        <div class="card-body">
+          <h5 class="card-title">D.Y. Patil Medical College Hospital</h5>
+          <p class="card-text">
+            <i class="fas fa-map-marker-alt text-danger"></i> Neurology, Orthopedics, Psychiatry, Pediatrics, Obstetrics & Gynecology<br>
+            <i class="fas fa-map-marker-alt text-danger"></i> Pimpri-Chinchwad, Pune<br>
+            <i class="fas fa-phone text-primary"></i> +91 20 2780 1374<br>
+          </p>
+          <button class="btn btn-sm btn-outline-primary">Get Directions</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 facility-item" data-name="KEM Hospital Pune" data-location="Pune" data-type="hospital">
+      <div class="card facility-card">
+        <div class="card-body">
+          <h5 class="card-title">KEM Hospital Pune</h5>
+          <p class="card-text">
+            <i class="fas fa-map-marker-alt text-danger"></i> General Medicine, Surgery, Cardiology, Neurology, Obstetrics & Gynecology<br>
+            <i class="fas fa-map-marker-alt text-danger"></i> Pune<br>
+            <i class="fas fa-phone text-primary"></i> +91 20 2612 2670<br>
+          </p>
+          <button class="btn btn-sm btn-outline-primary">Get Directions</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 facility-item" data-name="Yerwada Mental Hospital" data-location="Yerwada, Pune" data-type="specialty">
+      <div class="card facility-card">
+        <div class="card-body">
+          <h5 class="card-title">Yerwada Mental Hospital</h5>
+          <p class="card-text">
+            <i class="fas fa-map-marker-alt text-danger"></i> Psychiatry, Mental Health Counseling, Psychosomatic Disorders Treatment<br>
+            <i class="fas fa-map-marker-alt text-danger"></i> Yerwada, Pune<br>
+            <i class="fas fa-phone text-primary"></i> +91 20 2668 0701<br>
+          </p>
+          <button class="btn btn-sm btn-outline-primary">Get Directions</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 facility-item" data-name="PMC Hospitals" data-location="Various locations in Pune" data-type="clinic">
+      <div class="card facility-card">
+        <div class="card-body">
+          <h5 class="card-title">PMC Hospitals</h5>
+          <p class="card-text">
+            <i class="fas fa-map-marker-alt text-danger"></i> Primary Healthcare, Immunization, Maternal and Child Health Services<br>
+            <i class="fas fa-map-marker-alt text-danger"></i> Various locations in Pune<br>
+            <i class="fas fa-phone text-primary"></i> +91 20 2550 3838<br>
+          </p>
+          <button class="btn btn-sm btn-outline-primary">Get Directions</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 facility-item" data-name="B.J. Medical College & Hospital" data-location="Pune" data-type="hospital">
+      <div class="card facility-card">
+        <div class="card-body">
+          <h5 class="card-title">B.J. Medical College & Hospital</h5>
+          <p class="card-text">
+            <i class="fas fa-map-marker-alt text-danger"></i> General Medicine, Surgery, Cardiology, Neurology, Obstetrics & Gynecology<br>
+            <i class="fas fa-map-marker-alt text-danger"></i> Pune<br>
+            <i class="fas fa-phone text-primary"></i> +91 20 2612 3181<br>
+          </p>
+          <button class="btn btn-sm btn-outline-primary">Get Directions</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 facility-item" data-name="Inlaks and Budhrani Hospital" data-location="Pune" data-type="specialty">
+      <div class="card facility-card">
+        <div class="card-body">
+          <h5 class="card-title">Inlaks and Budhrani Hospital</h5>
+          <p class="card-text">
+            <i class="fas fa-map-marker-alt text-danger"></i> Cardiac Care, Orthopedic Surgery, Neurology, Cancer Treatment, Dialysis<br>
+            <i class="fas fa-map-marker-alt text-danger"></i> Pune<br>
+            <i class="fas fa-phone text-primary"></i> +91 20 2612 8080<br>
+          </p>
+          <button class="btn btn-sm btn-outline-primary">Get Directions</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 facility-item" data-name="Aundh Civil Hospital" data-location="Aundh, Pune" data-type="hospital">
+      <div class="card facility-card">
+        <div class="card-body">
+          <h5 class="card-title">Aundh Civil Hospital</h5>
+          <p class="card-text">
+            <i class="fas fa-map-marker-alt text-danger"></i> General Medicine, Pediatrics, Obstetrics, Emergency Services<br>
+            <i class="fas fa-map-marker-alt text-danger"></i> Aundh, Pune<br>
+            <i class="fas fa-phone text-primary"></i> +91 20 2589 3500<br>
+          </p>
+          <button class="btn btn-sm btn-outline-primary">Get Directions</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 facility-item" data-name="Kothrud Government Hospital" data-location="Kothrud, Pune" data-type="clinic">
+      <div class="card facility-card">
+        <div class="card-body">
+          <h5 class="card-title">Kothrud Government Hospital</h5>
+          <p class="card-text">
+            <i class="fas fa-map-marker-alt text-danger"></i> Primary Healthcare, General Medicine, Maternity Care<br>
+            <i class="fas fa-map-marker-alt text-danger"></i> Kothrud, Pune<br>
+            <i class="fas fa-phone text-primary"></i> +91 20 2543 8500<br>
+          </p>
+          <button class="btn btn-sm btn-outline-primary">Get Directions</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <nav class="mt-4">
+  <ul class="pagination justify-content-center">
+   <li class="page-item disabled">
+    <a class="page-link" href="#" tabindex="-1">Previous</a>
+   </li>
+   <li class="page-item active"><a class="page-link" href="#">1</a></li>
+   <li class="page-item"><a class="page-link" href="#">2</a></li>
+   <li class="page-item"><a class="page-link" href="#">3</a></li>
+   <li class="page-item">
+    <a class="page-link" href="#">Next</a>
+   </li>
+  </ul>
+  </nav>
+ </div>
+
+ <!-- Footer -->
+ <footer class="bg-dark text-light py-4">
+  <div class="container">
+  <div class="row">
+   <div class="col-md-6">
+    <h5>Community Resource Locator</h5>
+    <p>Helping you find essential services in your community.</p>
+   </div>
+   <div class="col-md-6 text-md-end">
+    <h5>Donate for a Cause</h5>
+    <p>Support our community initiatives<br>
+    <a href="#" class="btn btn-outline-light mt-2">Make a Donation</a></p>
+   </div>
+  </div>
+  </div>
+ </footer>
+
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+ <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('searchInput');
+    const facilityTypeFilter = document.getElementById('facilityTypeFilter');
+    const searchBtn = document.getElementById('searchBtn');
+    const facilitiesContainer = document.getElementById('facilitiesContainer');
+    const noResults = document.getElementById('noResults');
+    const facilityItems = Array.from(document.querySelectorAll('.facility-item'));
+    
+    // Function to perform search
+    function performSearch() {
+      const searchTerm = searchInput.value.toLowerCase();
+      const facilityType = facilityTypeFilter.value;
+      
+      let hasResults = false;
+      
+      facilityItems.forEach(item => {
+        const name = item.getAttribute('data-name').toLowerCase();
+        const location = item.getAttribute('data-location').toLowerCase();
+        const type = item.getAttribute('data-type');
+        
+        const nameMatch = name.includes(searchTerm);
+        const locationMatch = location.includes(searchTerm);
+        const typeMatch = facilityType === 'all' || type === facilityType;
+        
+        if ((nameMatch || locationMatch) && typeMatch) {
+          item.style.display = 'block';
+          hasResults = true;
+        } else {
+          item.style.display = 'none';
+        }
+      });
+      
+      noResults.style.display = hasResults ? 'none' : 'block';
+    }
+    
+    // Event listeners
+    searchBtn.addEventListener('click', performSearch);
+    searchInput.addEventListener('keyup', function(e) {
+      if (e.key === 'Enter') {
+        performSearch();
+      }
+    });
+    
+    // Initialize by showing all facilities
+    performSearch();
+  });
+ </script>
+</body>
+</html>

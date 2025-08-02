@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Orphanages - Community Resource Locator</title>
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+ <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+ <style>
+ .orphanage-card {
+  transition: transform 0.3s;
+  margin-bottom: 20px;
+ }
+ .orphanage-card:hover {
+  transform: translateY(-5px);
+ }
+ .map-container {
+  height: 200px; /* Specify height for the map */
+ }
+ .hidden {
+  display: none;
+ }
+ </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+ <div class="container">
+ <a class="navbar-brand" href="home.html">
+ <i class="fas fa-hands-helping"></i> Community Resource Locator
+ </a>
+ <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+ <span class="navbar-toggler-icon"></span>
+ </button>
+ <div class="collapse navbar-collapse" id="navbarNav">
+ <ul class="navbar-nav ms-auto">
+ <li class="nav-item">
+  <a class="nav-link" href="home.html">Home</a>
+ </li>
+ </ul>
+ </div>
+ </div>
+</nav>
+
+<!-- Main Content -->
+<div class="container py-5">
+ <h1 class="mb-4 text-center">Orphanages Near You</h1>
+ <!-- Search and Filter Section -->
+ <div class="filter-section mb-4">
+ <h4>Search Orphanages</h4>
+ <form id="searchForm">
+ <div class="row">
+  <div class="col-md-6 mb-3">
+   <label for="searchInput" class="form-label">Search by Name or Address</label>
+   <input type="text" class="form-control" id="searchInput" placeholder="Enter name or address">
+  </div>
+  <div class="col-md-3 mb-3 d-flex align-items-end">
+   <button type="submit" class="btn btn-primary">Search</button>
+  </div>
+  <div class="col-md-3 mb-3 d-flex align-items-end">
+   <button type="button" id="resetBtn" class="btn btn-outline-secondary">Reset</button>
+  </div>
+ </div>
+ </form>
+ </div>
+ <div class="map-container"style="margin-bottom:2%">
+  <!-- Map will be integrated here -->
+  <div class="h-100 d-flex align-items-center justify-content-center">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d121115.24636947102!2d73.76777781242565!3d18.445052733808353!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sorphanages%20near%20me!5e0!3m2!1sen!2sin!4v1743084354981!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+  </div>
+
+ <!-- Orphanage Cards Section -->
+ <div class="row"style="margin-top:2%" id="orphanageContainer">
+ <div class="col-md-4 orphanage-item" data-name="Anand Pratishthan" data-address="S No 321, Shankarseth Road, Bhawani Peth, Pune - 411042">
+ <div class="card orphanage-card">
+ <div class="map-container">
+ <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3769.0063911878373!2d73.84222721543803!3d18.51590768708017!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c3fe3f000001%3A0x220e4177c06725a5!2sAnand%20Pratishthan!5e0!3m2!1sen!2sin!4v1640978391963!5m2!1sen!2sin" 
+   width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+ </div>
+ <div class="card-body">
+  <h5 class="card-title">Anand Pratishthan</h5>
+  <p class="card-text">
+ <i class="fas fa-map-marker-alt text-danger"></i> S No 321, Shankarseth Road,<br>
+ Bhawani Peth, Pune - 411042<br>
+ <i class="fas fa-phone text-primary"></i> 020 26452818
+  </p>
+  <a href="#" class="btn btn-info">View Details</a>
+ </div>
+ </div>
+ </div>
+ <div class="col-md-4 orphanage-item" data-name="Anjuman-E-Islam Peer Mohammad Girls Orphanage" data-address="25, Bund Garden Road, Opposite Sun And Sand Hotel, PMC - 411001">
+ <div class="card orphanage-card">
+ <div class="map-container">
+ <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3769.0468447372503!2d73.84905231543802!3d18.51667558707992!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c608a0e1a3a3%3A0x13c8dea5f9fad37f!2sAnjuman-E-Islam%20Peer%20Mohammad%20Girls%20Orphanage!5e0!3m2!1sen!2sin!4v1640978427007!5m2!1sen!2sin" 
+   width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+ </div>
+ <div class="card-body">
+  <h5 class="card-title">Anjuman-E-Islam Peer Mohammad Girls Orphanage</h5>
+  <p class="card-text">
+ <i class="fas fa-map-marker-alt text-danger"></i> 25, Bund Garden Road,<br>
+ Opposite Sun And Sand Hotel, PMC - 411001<br>
+ <i class="fas fa-phone text-primary"></i> 020 26160394, 9822089850
+  </p>
+  <a href="#" class="btn btn-info">View Details</a>
+ </div>
+ </div>
+ </div>
+ <div class="col-md-4 orphanage-item" data-name="Apala Ghar Orphanages" data-address="Gokulnagar Varanashi Society, Behind Atul Nagar, Mumbai-Bangalore Highway, Warje, Pune - 411058">
+ <div class="card orphanage-card">
+ <div class="map-container">
+ <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3768.7182530154113!2d73.74797041544036!3d18.512707387042648!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c55317ecf033%3A0xad8c58b07c79d8f3!2sApala%20Ghar%20Orphanages!5e0!3m2!1sen!2sin!4v1640978536366!5m2!1sen!2sin" 
+   width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+ </div>
+ <div class="card-body">
+  <h5 class="card-title">Apala Ghar Orphanages</h5>
+  <p class="card-text">
+ <i class="fas fa-map-marker-alt text-danger"></i> Gokulnagar Varanashi Society,<br>
+ Behind Atul Nagar, Mumbai-Bangalore Highway, Warje, Pune - 411058<br>
+ <i class="fas fa-phone text-primary"></i> 020 20250739
+  </p>
+  <a href="#" class="btn btn-info">View Details</a>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <div class="row">
+ <div class="col-md-4 orphanage-item" data-name="Associated For PWA" data-address="Post Box No 553, City Head Post, Pune G.P.O, Pune - 411001">
+ <div class="card orphanage-card">
+ <div class="map-container">
+ <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3769.0022!2d73.8461889!3d18.5160651!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c3fe3f000001%3A0x220e4177c06725a5!2sAssociated%20For%20PWA!5e0!3m2!1sen!2sin!4v1640978391963!5m2!1sen!2sin" 
+   width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+ </div>
+ <div class="card-body">
+  <h5 class="card-title">Associated For PWA</h5>
+  <p class="card-text">
+ <i class="fas fa-map-marker-alt text-danger"></i> Post Box No 553,<br>
+ City Head Post, Pune G.P.O, Pune - 411001<br>
+ <i class="fas fa-phone text-primary"></i> 020 26810251
+  </p>
+  <a href="#" class="btn btn-info">View Details</a>
+ </div>
+ </div>
+ </div>
+ <div class="col-md-4 orphanage-item" data-name="Bharatiya Samaj Seva Kendra" data-address="5, Arjun, Bertha Verdha, North Road Camp, Near Atur Park, Koregaon Park, Pune - 411001">
+ <div class="card orphanage-card">
+ <div class="map-container">
+ <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3769.0060!2d73.8531030!3d18.5160187!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c3fea10000e9%3A0x83df236f76871251!2sBharatiya%20Samaj%20Seva%20Kendra!5e0!3m2!1sen!2sin!4v1640978427007!5m2!1sen!2sin" 
+   width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+ </div>
+ <div class="card-body">
+  <h5 class="card-title">Bharatiya Samaj Seva Kendra</h5>
+  <p class="card-text">
+ <i class="fas fa-map-marker-alt text-danger"></i> 5, Arjun, Bertha Verdha,<br>
+ North Road Camp, Near Atur Park, Koregaon Park, Pune - 411001<br>
+ <i class="fas fa-phone text-primary"></i> 020 26055332
+  </p>
+  <a href="#" class="btn btn-info">View Details</a>
+ </div>
+ </div>
+ </div>
+ <div class="col-md-4 orphanage-item" data-name="Bhagini Nivedita Pratishthan" data-address="Prabhat Road 9th Lane, 39/28/01, Erandwane, Pune">
+ <div class="card orphanage-card">
+ <div class="map-container">
+ <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3768.7182530154113!2d73.74797041544036!3d18.512707387042648!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c55317ecf033%3A0xad8c58b07c79d8f3!2sBhagini%20Nivedita%20Pratishthan!5e0!3m2!1sen!2sin!4v1640978536366!5m2!1sen!2sin" 
+   width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+ </div>
+ <div class="card-body">
+  <h5 class="card-title">Bhagini Nivedita Pratishthan</h5>
+  <p class="card-text">
+ <i class="fas fa-map-marker-alt text-danger"></i> Prabhat Road 9th Lane,<br>
+ 39/28/01, Erandwane, Pune<br>
+ <i class="fas fa-phone text-primary"></i> 020 5431097
+  </p>
+  <a href="#" class="btn btn-info">View Details</a>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <div class="row">
+ <div class="col-md-4 orphanage-item" data-name="Compact Homes" data-address="F/202 Suryaman House, Aundh, Pune - 411007">
+ <div class="card orphanage-card">
+ <div class="map-container">
+ <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3768.7182530154113!2d73.74797041544036!3d18.512707387042648!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c55317ecf033%3A0xad8c58b07c79d8f3!2sCompact%20Homes!5e0!3m2!1sen!2sin!4v1640978536366!5m2!1sen!2sin" 
+   width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+ </div>
+ <div class="card-body">
+  <h5 class="card-title">Compact Homes</h5>
+  <p class="card-text">
+ <i class="fas fa-map-marker-alt text-danger"></i> F/202 Suryaman House, Aundh,<br>
+ Pune - 411007<br>
+ <i class="fas fa-phone text-primary"></i> 020 25897772
+  </p>
+  <a href="#" class="btn btn-info">View Details</a>
+ </div>
+ </div>
+ </div>
+ <div class="col-md-4 orphanage-item" data-name="Holistic Child Development India" data-address="National YMCA Building, 2nd Floor, Quarter gate Lakshmi Road, Rasta Peth, Pune">
+ <div class="card orphanage-card">
+ <div class="map-container">
+ <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3768.7182530154113!2d73.74797041544036!3d18.512707387042648!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c55317ecf033%3A0xad8c58b07c79d8f3!2sHolistic%20Child%20Development%20India!5e0!3m2!1sen!2sin!4v1640978536366!5m2!1sen!2sin" 
+   width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+ </div>
+ <div class="card-body">
+  <h5 class="card-title">Holistic Child Development India</h5>
+  <p class="card-text">
+ <i class="fas fa-map-marker-alt text-danger"></i> National YMCA Building,<br>
+ 2nd Floor, Quarter gate Lakshmi Road, Rasta Peth, Pune<br>
+ <i class="fas fa-phone text-primary"></i> 020 26123161
+  </p>
+  <a href="#" class="btn btn-info">View Details</a>
+ </div>
+ </div>
+ </div>
+ <div class="col-md-4 orphanage-item" data-name="Ishaprema Niketan" data-address="Dr Choithram Path, Bhawani Peth, Camp, Pune">
+ <div class="card orphanage-card">
+ <div class="map-container">
+ <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3768.7190348435713!2d73.8520801154404!3d18.510722787042295!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c3f4e9500047%3A0x20356ebead3e4d3e!2sIshaprema%20Niketan!5e0!3m2!1sen!2sin!4v1640978536366!5m2!1sen!2sin" 
+   width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+ </div>
+ <div class="card-body">
+  <h5 class="card-title">Ishaprema Niketan</h5>
+  <p class="card-text">
+ <i class="fas fa-map-marker-alt text-danger"></i> Dr Choithram Path,<br>
+ Bhawani Peth, Camp, Pune<br>
+ <i class="fas fa-phone text-primary"></i> 020 26353363
+  </p>
+  <a href="#" class="btn btn-info">View Details</a>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <div class="row">
+ <div class="col-md-4 orphanage-item" data-name="David Sasoon Anath Pangu Griha Niwara" data-address="96, New Sadashiv Peth, Pune">
+ <div class="card orphanage-card">
+ <div class="map-container">
+ <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3768.7177641354583!2d73.8532204154403!3d18.51550048711649!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c3e6b0000001%3A0xe9800c9e4c11f8e5!2sDavid%20Sasoon%20Anath%20Pangu%20Griha%20Niwara!5e0!3m2!1sen!2sin!4v1640978536366!5m2!1sen!2sin" 
+   width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+ </div>
+ <div class="card-body">
+  <h5 class="card-title">David Sasoon Anath Pangu Griha Niwara</h5>
+  <p class="card-text">
+ <i class="fas fa-map-marker-alt text-danger"></i> 96, New Sadashiv Peth, Pune<br>
+ <i class="fas fa-phone text-primary"></i> 020 2453 8429<br>
+ <i class="fas fa-globe text-info"></i> <a href="http://www.niwaraoldagehome.org">Website</a>
+  </p>
+  <a href="#" class="btn btn-info">View Details</a>
+ </div>
+ </div>
+ </div>
+ <div class="col-md-4 orphanage-item" data-name="Janseva Foundation" data-address="Indulal Complex, Lal Bahadur Shastri Road, Pune">
+ <div class="card orphanage-card">
+ <div class="map-container">
+ <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3768.7177641354583!2d73.8532204154403!3d18.51550048711649!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c3e6b0000001%3A0xe9800c9e4c11f8e5!2sJanseva%20Foundation!5e0!3m2!1sen!2sin!4v1640978536366!5m2!1sen!2sin" 
+   width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+ </div>
+ <div class="card-body">
+  <h5 class="card-title">Janseva Foundation</h5>
+  <p class="card-text">
+ <i class="fas fa-map-marker-alt text-danger"></i> Indulal Complex,<br>
+ Lal Bahadur Shastri Road, Pune<br>
+ <i class="fas fa-phone text-primary"></i> 020 [Number]
+  </p>
+  <a href="#" class="btn btn-info">View Details</a>
+ </div>
+ </div>
+ </div>
+ </div>
+ <!-- Pagination -->
+ <nav class="mt-4">
+  <ul class="pagination justify-content-center">
+   <li class="page-item disabled">
+    <a class="page-link" href="#" tabindex="-1">Previous</a>
+   </li>
+   <li class="page-item active"><a class="page-link" href="#">1</a></li>
+   <li class="page-item"><a class="page-link" href="#">2</a></li>
+   <li class="page-item"><a class="page-link" href="#">3</a></li>
+   <li class="page-item">
+    <a class="page-link" href="#">Next</a>
+   </li>
+  </ul>
+  </nav>
+ </div>
+
+
+ <!-- Footer -->
+ <footer class="bg-dark text-light py-4">
+ <div class="container">
+ <div class="row">
+ <div class="col-md-6">
+  <h5>Community Resource Locator</h5>
+  <p>Helping you find essential services in your community.</p>
+ </div>
+ <div class="col-md-6 text-md-end">
+  <h5>Donate for a Cause</h5>
+  <p>Support our community initiatives<br>
+  <a href="#" class="btn btn-outline-light mt-2">Make a Donation</a></p>
+ </div>
+ </div>
+ </div>
+ </footer>
+
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+ <script>
+ document.addEventListener('DOMContentLoaded', function() {
+  const searchForm = document.getElementById('searchForm');
+  const searchInput = document.getElementById('searchInput');
+  const resetBtn = document.getElementById('resetBtn');
+  const orphanageItems = document.querySelectorAll('.orphanage-item');
+  
+  // Search function
+  searchForm.addEventListener('submit', function(e) {
+   e.preventDefault();
+   const searchTerm = searchInput.value.trim().toLowerCase();
+   
+   if (searchTerm === '') {
+    return; // Don't search if empty
+   }
+   
+   orphanageItems.forEach(item => {
+    const name = item.getAttribute('data-name').toLowerCase();
+    const address = item.getAttribute('data-address').toLowerCase();
+    
+    if (name.includes(searchTerm) || address.includes(searchTerm)) {
+     item.classList.remove('hidden');
+    } else {
+     item.classList.add('hidden');
+    }
+   });
+  });
+  
+  // Reset function
+  resetBtn.addEventListener('click', function() {
+   searchInput.value = '';
+   orphanageItems.forEach(item => {
+    item.classList.remove('hidden');
+   });
+  });
+ });
+ </script>
+</body>
+</html>
